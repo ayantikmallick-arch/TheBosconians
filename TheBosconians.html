@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Bosconians</title>
+  <style>
+    body, html {margin:0; padding:0; height:100%; font-family:Inter, system-ui, Segoe UI, Roboto, Arial;}
+    body{display:flex;align-items:center;justify-content:center; transition: background 0.5s ease; color:#fff; background:url('https://i0.wp.com/picjumbo.com/wp-content/uploads/space-colors-and-oil-liquid-colorful-abstract-background-free-image.jpeg?w=1920&quality=100') no-repeat center center fixed; background-size:cover;}
+    .intro, .container{width:100%;max-width:980px; text-align:center; padding:40px;}
+    .intro{display:flex;flex-direction:column;align-items:center;justify-content:center; height:100vh; background:rgba(0,0,0,0.4); border-radius:20px;}
+    .intro h1{font-size:36px; margin-bottom:20px; color:#6ee7b7; text-shadow: 0 0 10px rgba(0,0,0,0.7);}
+    .intro p{font-size:20px; margin-bottom:30px; color:#e0f7f1; text-shadow: 0 0 8px rgba(0,0,0,0.5);}
+    .btn-start{background:#6ee7b7; color:#03211a; border:none; padding:14px 28px; font-size:18px; border-radius:12px; cursor:pointer; font-weight:600; box-shadow: 0 4px 12px rgba(0,0,0,0.5); transition: transform 0.2s;}
+    .btn-start:hover{transform:scale(1.05);}
+
+    .container{display:none; flex-direction:column; margin-top:20px; background:rgba(0,0,0,0.5); padding:20px; border-radius:16px;}
+    h2{color:#6ee7b7; margin-bottom:20px;}
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px;}
+    .card{background:rgba(0,0,0,0.5);padding:12px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s, box-shadow .12s; font-weight:700; color:#6ee7b7; font-size:16px; text-align:center; word-break: break-word;}
+    .card:hover{transform:translateY(-6px);box-shadow:0 8px 30px rgba(0,0,0,0.45)}
+
+    @media (max-width:520px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));} .card{font-size:14px}}
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <h1>Welcome to The Bosconians</h1>
+    <p>Tap the button below to see all our members!</p>
+    <button class="btn-start" id="startBtn">Reveal Members</button>
+  </div>
+
+  <div class="container" id="container">
+    <h2>Our Instagram Usernames(Made by _chill_with_ayantik)</h2>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <script>
+    const members = [
+      '_chill_with_ayantik','cutiepie_ri.2023','live_your_life_978','biswa_s39','aviktadebnath','ret_rography','shizuka24563','axeriff','quantum_codecrafter','blackhatx_21_','rahulgomes22','its_cyberwolf','_vibe.with.yash_0725_','srimoyee.official','its_yours_truly_anulika','_starxie_','ig_retisha','_chill_life_ayantik','aryan_charger39t','_the_storming','super_biker_099','_lanvernious_x_blow','theunstand_vows_1864','___classy._.attire___','wanderingsoul6707','its_debakshi_25','itz_aesthetic_khushi14','dark_sun26_06'
+    ];
+
+    const startBtn = document.getElementById('startBtn');
+    const intro = document.querySelector('.intro');
+    const container = document.getElementById('container');
+    const grid = document.getElementById('grid');
+
+    function makeCard(username){
+      const c = document.createElement('div');
+      c.className = 'card';
+      c.textContent = '@' + username;
+      c.style.padding = username.length > 20 ? '16px' : '12px';
+      c.style.fontSize = username.length > 20 ? '14px' : '16px';
+      c.onclick = ()=>window.open('https://instagram.com/' + username, '_blank');
+      return c;
+    }
+
+    function renderGrid(){
+      grid.innerHTML = '';
+      members.forEach(u => grid.appendChild(makeCard(u)));
+    }
+
+    startBtn.addEventListener('click', ()=>{
+      intro.style.display = 'none';
+      container.style.display = 'flex';
+      renderGrid();
+    });
+  </script>
+</body>
+</html>
